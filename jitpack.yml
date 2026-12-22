@@ -1,0 +1,4 @@
+jdk:
+  - openjdk21
+install:
+  - ./gradlew :m3e-core:publishToMavenLocal :m3e-icons:publishToMavenLocal :m3e-navigation:publishToMavenLocal :m3e-components:publishToMavenLocal
