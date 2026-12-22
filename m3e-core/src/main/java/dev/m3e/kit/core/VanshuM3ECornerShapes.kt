@@ -1,10 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 package dev.m3e.kit.core
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-object M3EShapes {
+object VanshuM3ECornerShapes {
     val Pill = RoundedCornerShape(percent = 50)
     val CardLarge = RoundedCornerShape(28.dp)
     val CardMedium = RoundedCornerShape(22.dp)

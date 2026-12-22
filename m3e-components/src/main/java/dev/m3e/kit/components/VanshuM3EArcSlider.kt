@@ -1,10 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 package dev.m3e.kit.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -16,37 +15,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun M3EFancySlider(
-    value: Float,
-    onValueChange: (Float) -> Unit,
-    label: String,
-    valueFormatter: (Float) -> String = { "${(it * 100).toInt()}%" },
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
-            M3EBadge(text = valueFormatter(value))
-        }
-        Spacer(Modifier.height(4.dp))
-        Slider(
-            value = value,
-            onValueChange = onValueChange,
-            colors = SliderDefaults.colors(
-                thumbColor = MaterialTheme.colorScheme.primary,
-                activeTrackColor = MaterialTheme.colorScheme.primary,
-                inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            ),
-        )
-    }
-}
-
-@Composable
-fun M3EWavyArcSlider(
+fun VanshuM3EArcSlider(
     progress: Float,
     label: String,
     modifier: Modifier = Modifier,

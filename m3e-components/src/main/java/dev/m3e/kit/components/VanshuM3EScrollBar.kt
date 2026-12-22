@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 package dev.m3e.kit.components
 
 import androidx.compose.animation.AnimatedVisibility
@@ -19,7 +20,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import dev.m3e.kit.core.M3EShapes
+import dev.m3e.kit.core.VanshuM3ECornerShapes
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -28,7 +29,7 @@ import kotlin.math.roundToInt
  * Displays a draggable pill thumb with a floating label bubble while dragging or scrolling.
  */
 @Composable
-fun M3EExpressiveScrollBar(
+fun VanshuM3EExpressiveScrollBar(
     listState: LazyListState,
     totalItems: Int,
     labelProvider: (Int) -> String = { "Item ${it + 1}" },
@@ -64,7 +65,7 @@ fun M3EExpressiveScrollBar(
             modifier = Modifier
                 .fillMaxHeight()
                 .width(6.dp)
-                .clip(M3EShapes.Pill)
+                .clip(VanshuM3ECornerShapes.Pill)
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.6f))
                 .align(Alignment.CenterEnd),
         )
@@ -98,7 +99,7 @@ fun M3EExpressiveScrollBar(
                 exit = fadeOut(),
             ) {
                 Surface(
-                    shape = M3EShapes.Pill,
+                    shape = VanshuM3ECornerShapes.Pill,
                     color = MaterialTheme.colorScheme.primary,
                     shadowElevation = 4.dp,
                 ) {
@@ -114,7 +115,7 @@ fun M3EExpressiveScrollBar(
                 modifier = Modifier
                     .width(if (isDragging) 14.dp else 10.dp)
                     .height(thumbHeightDp)
-                    .clip(M3EShapes.Pill)
+                    .clip(VanshuM3ECornerShapes.Pill)
                     .background(
                         if (isDragging) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.primary.copy(alpha = 0.8f),
