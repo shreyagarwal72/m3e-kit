@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "dev.m3e.kit.catalog"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "dev.m3e.kit.catalog"
