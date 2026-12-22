@@ -15,6 +15,7 @@ colorpickerCompose = "1.1.0"
 preferenceKtx = "1.2.1"
 
 [libraries]
+smooth-corner = { module = "com.github.racra:smooth-corner-rect-android-compose", version = "v1.0.0" }
 androidx-preference-ktx = { group = "androidx.preference", name = "preference-ktx", version.ref = "preferenceKtx" }
 colorpicker-compose = { group = "com.github.skydoves", name = "colorpicker-compose", version.ref = "colorpickerCompose" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

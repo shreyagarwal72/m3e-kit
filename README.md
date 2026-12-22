@@ -12,7 +12,7 @@ Licensed under **GPL-3.0-or-later**: apps that include the kit must be GPL-compa
 | `m3e-core` | `VanshuM3ETheme`, shapes, springs and haptics, typography, predictive back, shared transitions, window and progressive blur, page background |
 | `m3e-icons` | `VanshuM3EIcons` |
 | `m3e-navigation` | `VanshuM3EHeader`, `VanshuM3EFloatingNavBar`, animated nav icons |
-| `m3e-components` | Grouped cards and rows, buttons, switches, chips, button groups, sliders, progress and loaders, search and chat inputs, bento grid, carousel, scaffold, dialogs, bottom sheets, snackbar, pull to refresh, tooltips, color picker, arc dial, tag |
+| `m3e-components` | Grouped cards and rows, buttons, switches, chips, button groups, sliders, progress and loaders, search and chat inputs, bento grid, carousel, scaffold, dialogs, bottom sheets, snackbar, pull to refresh, tooltips, color picker, arc dial, tag; from PixelMusic: draggable scrollbar, wavy sliders, segment toggle, playback controls, marquee and auto-sizing text, shimmer, undo bar |
 | `m3e-catalog` | Catalog APK with theme controls |
 
 Requires `minSdk 26`, `compileSdk 37.1` and Compose UI `1.13.0-alpha03`.

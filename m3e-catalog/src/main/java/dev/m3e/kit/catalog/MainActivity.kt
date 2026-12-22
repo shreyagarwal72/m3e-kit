@@ -6,13 +6,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -49,6 +52,8 @@ import dev.m3e.kit.components.VanshuM3ESlider
 import dev.m3e.kit.components.VanshuM3ESwitch
 import dev.m3e.kit.components.VanshuM3ETag
 import dev.m3e.kit.components.VanshuM3ETonalButton
+import dev.m3e.kit.components.pixel.VanshuM3EScrollBar
+import dev.m3e.kit.components.pixel.VanshuM3EWavyArcSlider
 import dev.m3e.kit.core.VanshuM3EMaterialShapes
 import dev.m3e.kit.core.VanshuM3ENavBarInset
 import dev.m3e.kit.core.VanshuM3ESounds
@@ -91,8 +96,11 @@ private fun CatalogApp() {
                 )
             },
         ) { padding ->
+            val listState = rememberLazyListState()
+            Box(Modifier.fillMaxSize().padding(padding)) {
             LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding),
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = VanshuM3ENavBarInset),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -110,6 +118,8 @@ private fun CatalogApp() {
                 } else {
                     item { ComponentShowcase() }
                 }
+            }
+            VanshuM3EScrollBar(listState = listState, modifier = Modifier.align(Alignment.CenterEnd))
             }
         }
     }
@@ -158,6 +168,7 @@ private fun ComponentShowcase() {
             onSelect = { segment = it },
         )
         VanshuM3ESlider(value = slider, onValueChange = { slider = it })
+        VanshuM3EWavyArcSlider(value = slider, onValueChange = { slider = it }, modifier = Modifier.size(160.dp))
         VanshuM3ELinearProgress(modifier = Modifier.fillMaxWidth(), progress = { slider })
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {

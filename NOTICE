@@ -13,4 +13,5 @@ Third-party code carried over:
 - Floating nav bar, nav icon effects, progressive blur: ported from Essentials (sameerasw.com). MIT.
 - Window blur engine: from Petal Browser. MIT.
 - UI sound effects (core res/raw/sfx_*.ogg): Android Open Source Project. Apache-2.0.
+- components/pixel/: from PixelMusic (https://github.com/ianshulyadav/PixelMusic). GPL-3.0.
 - Nunito font: SIL Open Font License 1.1 (licenses/Nunito-OFL.txt).
