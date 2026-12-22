@@ -216,7 +216,7 @@ fun rememberReduceMotion(): Boolean {
 
 object VanshuM3EHapticEngine {
     /** [sound] plays with the tick; pass null when the caller plays its own, more specific sound. */
-    fun selectionChanged(context: Context, sound: Sfx? = VanshuM3ESfx.SELECT) {
+    fun selectionChanged(context: Context, sound: VanshuM3ESfx? = VanshuM3ESfx.SELECT) {
         sound?.let { VanshuM3ESounds.play(it) }
         try {
             val vib = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
