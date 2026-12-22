@@ -111,10 +111,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.github.skydoves.colorpicker.compose.AlphaSlider
-import com.github.skydoves.colorpicker.compose.BrightnessSlider
-import com.github.skydoves.colorpicker.compose.HsvColorPicker
-import com.github.skydoves.colorpicker.compose.rememberColorPickerController
 
 /** Provide `false` to keep headers opaque instead of frosting them on scroll. */
 val LocalHeaderBlurEnabled = androidx.compose.runtime.compositionLocalOf { true }
@@ -619,7 +615,6 @@ fun VanshuM3EColorPickerDialog(
     onDismiss: () -> Unit,
     onColorSelected: (String) -> Unit,
 ) {
-    val controller = rememberColorPickerController()
     var pickedHex by remember { mutableStateOf(initialHex.ifBlank { "#6750A4" }) }
     val parsedInitial = remember(initialHex) {
         try {
@@ -642,21 +637,9 @@ fun VanshuM3EColorPickerDialog(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            HsvColorPicker(
-                modifier = Modifier.fillMaxWidth().height(210.dp),
-                controller = controller,
+            VanshuM3EHsvPicker(
                 initialColor = parsedInitial,
-                onColorChanged = { env ->
-                    pickedHex = String.format("#%06X", 0xFFFFFF and env.color.toArgb())
-                },
-            )
-            BrightnessSlider(
-                modifier = Modifier.fillMaxWidth().height(28.dp),
-                controller = controller,
-            )
-            AlphaSlider(
-                modifier = Modifier.fillMaxWidth().height(28.dp),
-                controller = controller,
+                onColorChange = { pickedHex = String.format("#%06X", 0xFFFFFF and it.toArgb()) },
             )
             Row(
                 Modifier.fillMaxWidth(),

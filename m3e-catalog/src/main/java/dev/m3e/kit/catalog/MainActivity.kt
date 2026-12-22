@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,6 +61,8 @@ import dev.m3e.kit.core.VanshuM3EMaterialShapes
 import dev.m3e.kit.core.VanshuM3ENavBarInset
 import dev.m3e.kit.core.VanshuM3ESounds
 import dev.m3e.kit.core.VanshuM3ETheme
+import dev.m3e.kit.core.vanshuM3EBottomBlur
+import dev.m3e.kit.core.vanshuM3ENavBarContentPadding
 import dev.m3e.kit.icons.VanshuM3EIcons
 import dev.m3e.kit.navigation.VanshuM3EFloatingNavBar
 import dev.m3e.kit.navigation.VanshuM3ENavItem
@@ -80,28 +85,22 @@ private fun CatalogApp() {
     var tab by remember { mutableStateOf("components") }
 
     VanshuM3ETheme(darkTheme = dark, dynamicColor = dynamic, bloomEnabled = bloom, customPrimaryHex = accent) {
+        val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        Box(Modifier.fillMaxSize()) {
+        // Blur goes on the page, not the bar, so only what scrolls behind the bar is blurred.
+        Box(Modifier.fillMaxSize().vanshuM3EBottomBlur(enabled = true, height = VanshuM3ENavBarInset + navInset + 40.dp)) {
         VanshuM3EScaffold(
             title = if (tab == "theme") "Theme" else "VanshuM3E Kit",
             pageKey = tab,
             subtitle = "Material 3 Expressive",
-            bottomBar = {
-                VanshuM3EFloatingNavBar(
-                    destinations = listOf(
-                        VanshuM3ENavItem("components", "Components", VanshuM3EIcons.Widgets),
-                        VanshuM3ENavItem("theme", "Theme", VanshuM3EIcons.Palette),
-                    ),
-                    selectedId = tab,
-                    onSelect = { tab = it },
-                    onSearch = { tab = "components" },
-                )
-            },
+            contentBehindNavBar = true,
         ) { padding ->
             val listState = rememberLazyListState()
             Box(Modifier.fillMaxSize().padding(padding)) {
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = VanshuM3ENavBarInset),
+                contentPadding = vanshuM3ENavBarContentPadding(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 if (tab == "theme") {
@@ -115,12 +114,28 @@ private fun CatalogApp() {
                         }
                     }
                     item { VanshuM3EColorPickerRow(label = "Accent (dynamic color off)", colorHex = accent, onColorChange = { accent = it }) }
+                } else if (tab == "more") {
+                    item { MoreShowcase() }
+                    item { ExtrasShowcase() }
                 } else {
                     item { ComponentShowcase() }
                 }
             }
-            VanshuM3EScrollBar(listState = listState, modifier = Modifier.align(Alignment.CenterEnd))
+            VanshuM3EScrollBar(listState = listState, modifier = Modifier.align(Alignment.CenterEnd).padding(top = vanshuM3ENavBarContentPadding().calculateTopPadding(), bottom = VanshuM3ENavBarInset + navInset))
             }
+        }
+        }
+                VanshuM3EFloatingNavBar(
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                    destinations = listOf(
+                        VanshuM3ENavItem("components", "Components", VanshuM3EIcons.Widgets),
+                        VanshuM3ENavItem("more", "More", VanshuM3EIcons.Layers),
+                        VanshuM3ENavItem("theme", "Theme", VanshuM3EIcons.Palette),
+                    ),
+                    selectedId = tab,
+                    onSelect = { tab = it },
+                    onSearch = { tab = "components" },
+                )
         }
     }
 }

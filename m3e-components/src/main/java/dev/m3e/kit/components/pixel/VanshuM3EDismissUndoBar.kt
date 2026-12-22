@@ -33,7 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.m3e.kit.components.R
-import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
+import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.ui.text.style.TextOverflow
 
 @Composable
@@ -111,15 +111,11 @@ fun VanshuM3EDismissUndoBar(
                     .fillMaxHeight()
                     .background(
                         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.22f),
-                        shape = AbsoluteSmoothCornerShape(
-                            cornerRadiusTR = 12.dp,
-                            smoothnessAsPercentTL = 60,
-                            cornerRadiusTL = 12.dp,
-                            smoothnessAsPercentTR = 60,
-                            cornerRadiusBR = 12.dp,
-                            smoothnessAsPercentBL = 60,
-                            cornerRadiusBL = 12.dp,
-                            smoothnessAsPercentBR = 60
+                        shape = AbsoluteRoundedCornerShape(
+                            topLeft = 12.dp,
+                            topRight = 12.dp,
+                            bottomRight = 12.dp,
+                            bottomLeft = 12.dp,
                         )
                     )
             )

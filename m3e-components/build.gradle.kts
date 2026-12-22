@@ -46,8 +46,6 @@ dependencies {
     api(project(":m3e-navigation"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(libs.colorpicker.compose)
-    implementation(libs.smooth.corner)
 }
 
 afterEvaluate {
