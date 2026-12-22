@@ -6,7 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -26,8 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import dev.m3e.kit.components.VanshuM3EArcSlider
-import dev.m3e.kit.components.VanshuM3EBadge
+import dev.m3e.kit.components.VanshuM3EArcDial
 import dev.m3e.kit.components.VanshuM3EBentoCategory
 import dev.m3e.kit.components.VanshuM3EBentoGrid
 import dev.m3e.kit.components.VanshuM3EBottomSheet
@@ -37,22 +35,23 @@ import dev.m3e.kit.components.VanshuM3EColorPickerRow
 import dev.m3e.kit.components.VanshuM3EConnectedButtonGroup
 import dev.m3e.kit.components.VanshuM3EConnectedButtonItem
 import dev.m3e.kit.components.VanshuM3EDialog
-import dev.m3e.kit.components.VanshuM3EEmptyState
 import dev.m3e.kit.components.VanshuM3EFeaturedCard
 import dev.m3e.kit.components.VanshuM3EFeaturedCarousel
 import dev.m3e.kit.components.VanshuM3EGroup
 import dev.m3e.kit.components.VanshuM3EGroupToggleRow
+import dev.m3e.kit.components.VanshuM3EInfoCard
 import dev.m3e.kit.components.VanshuM3ELinearProgress
 import dev.m3e.kit.components.VanshuM3ELoadingIndicator
 import dev.m3e.kit.components.VanshuM3EScaffold
 import dev.m3e.kit.components.VanshuM3ESearchField
 import dev.m3e.kit.components.VanshuM3ESectionLabel
 import dev.m3e.kit.components.VanshuM3ESlider
-import dev.m3e.kit.components.VanshuM3EStreakGauge
 import dev.m3e.kit.components.VanshuM3ESwitch
+import dev.m3e.kit.components.VanshuM3ETag
 import dev.m3e.kit.components.VanshuM3ETonalButton
 import dev.m3e.kit.core.VanshuM3EMaterialShapes
 import dev.m3e.kit.core.VanshuM3ENavBarInset
+import dev.m3e.kit.core.VanshuM3ESounds
 import dev.m3e.kit.core.VanshuM3ETheme
 import dev.m3e.kit.icons.VanshuM3EIcons
 import dev.m3e.kit.navigation.VanshuM3EFloatingNavBar
@@ -62,6 +61,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        VanshuM3ESounds.init(this)
         setContent { CatalogApp() }
     }
 }
@@ -150,7 +150,7 @@ private fun ComponentShowcase() {
             VanshuM3EButton(onClick = { dialog = true }) { Text("Dialog") }
             VanshuM3ETonalButton(onClick = { sheet = true }) { Text("Sheet") }
             VanshuM3ESwitch(checked = on, onCheckedChange = { on = it })
-            VanshuM3EBadge("New")
+            VanshuM3ETag("New")
         }
         VanshuM3EConnectedButtonGroup(
             items = listOf("Day", "Week", "Month").mapIndexed { i, label -> VanshuM3EConnectedButtonItem(label, selected = i == segment) },
@@ -162,14 +162,11 @@ private fun ComponentShowcase() {
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             VanshuM3ELoadingIndicator()
-            VanshuM3EStreakGauge(progress = slider, label = "Streak", valueText = "${(slider * 30).toInt()}d")
-        }
-        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            VanshuM3EArcSlider(progress = slider, label = "Arc")
+            VanshuM3EArcDial(value = slider, label = "Level", onValueChange = { slider = it })
         }
 
         VanshuM3EChatInput(value = chat, onValueChange = { chat = it }, onSend = { chat = "" }, onStop = {}, busy = false)
-        VanshuM3EEmptyState(title = "All caught up", subtitle = "Nothing left to show.", icon = VanshuM3EIcons.Check)
+        VanshuM3EInfoCard(icon = VanshuM3EIcons.Check, title = "All caught up", subtitle = "Nothing left to show.")
     }
 
     if (dialog) {
