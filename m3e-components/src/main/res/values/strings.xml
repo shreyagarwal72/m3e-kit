@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vanshum3e_a11y_toggle_off">Off</string>
+    <string name="vanshum3e_a11y_toggle_on">On</string>
+    <string name="vanshum3e_action_undo">Undo</string>
+    <string name="vanshum3e_cd_close">Close</string>
+    <string name="vanshum3e_cd_pause">Pause</string>
+    <string name="vanshum3e_cd_play">Play</string>
+    <string name="vanshum3e_next_track">Next track</string>
+    <string name="vanshum3e_playlist_dismissed_message">Playlist dismissed</string>
+    <string name="vanshum3e_previous_track">Previous track</string>
+</resources>

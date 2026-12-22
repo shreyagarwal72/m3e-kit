@@ -7,10 +7,21 @@ plugins {
 android {
     namespace = "dev.m3e.kit.navigation"
     compileSdk = 37
+    // Compose UI 1.13 (native gradient blur) needs compileSdk 37.1+.
+    compileSdkMinor = 1
 
     defaultConfig {
         minSdk = 26
         consumerProguardFiles("consumer-rules.pro")
+    }
+
+    kotlin {
+        compilerOptions {
+            freeCompilerArgs.addAll(
+                "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+                "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
+            )
+        }
     }
 
     buildFeatures {
@@ -44,7 +55,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = project.findProperty("GROUP") as String? ?: "dev.m3e.kit"
                 artifactId = "m3e-navigation"
-                version = project.findProperty("VERSION_NAME") as String? ?: "0.1.0"
+                version = project.findProperty("VERSION_NAME") as String? ?: "0.2.0"
             }
         }
     }
