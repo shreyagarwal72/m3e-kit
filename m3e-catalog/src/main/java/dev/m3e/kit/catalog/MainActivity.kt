@@ -2,6 +2,13 @@
 package dev.m3e.kit.catalog
 
 import android.os.Bundle
+import dev.m3e.kit.navigation.vanshuM3EPage
+import dev.m3e.kit.navigation.VanshuM3ENavHost
+import dev.m3e.kit.core.VanshuM3EMotion
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.AnimatedContent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -86,15 +93,28 @@ private fun CatalogApp() {
 
     VanshuM3ETheme(darkTheme = dark, dynamicColor = dynamic, bloomEnabled = bloom, customPrimaryHex = accent) {
         val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        val navController = rememberNavController()
+        val route = navController.currentBackStackEntryAsState().value?.destination?.route
         Box(Modifier.fillMaxSize()) {
         // Blur goes on the page, not the bar, so only what scrolls behind the bar is blurred.
         Box(Modifier.fillMaxSize().vanshuM3EBottomBlur(enabled = true, height = VanshuM3ENavBarInset + navInset + 40.dp)) {
+        VanshuM3ENavHost(navController, startDestination = "home") {
+        vanshuM3EPage(navController, "home") {
         VanshuM3EScaffold(
             title = if (tab == "theme") "Theme" else "VanshuM3E Kit",
             pageKey = tab,
             subtitle = "Material 3 Expressive",
             contentBehindNavBar = true,
         ) { padding ->
+            AnimatedContent(
+                targetState = tab,
+                transitionSpec = {
+                    val order = listOf("components", "more", "theme")
+                    val forward = order.indexOf(targetState) > order.indexOf(initialState)
+                    VanshuM3EMotion.tabEnter(forward) togetherWith VanshuM3EMotion.tabExit(forward)
+                },
+                label = "tab",
+            ) { current ->
             val listState = rememberLazyListState()
             Box(Modifier.fillMaxSize().padding(padding)) {
             LazyColumn(
@@ -103,7 +123,7 @@ private fun CatalogApp() {
                 contentPadding = vanshuM3ENavBarContentPadding(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                if (tab == "theme") {
+                if (current == "theme") {
                     item {
                         VanshuM3EGroup(rowCount = 3) { index, position ->
                             when (index) {
@@ -114,15 +134,27 @@ private fun CatalogApp() {
                         }
                     }
                     item { VanshuM3EColorPickerRow(label = "Accent (dynamic color off)", colorHex = accent, onColorChange = { accent = it }) }
-                } else if (tab == "more") {
+                } else if (current == "more") {
                     item { MoreShowcase() }
                     item { ExtrasShowcase() }
+                    item { LatestShowcase() }
                 } else {
+                    item { VanshuM3EButton(onClick = { navController.navigate("detail") }) { Text("Open detail page") } }
                     item { ComponentShowcase() }
                 }
             }
             VanshuM3EScrollBar(listState = listState, modifier = Modifier.align(Alignment.CenterEnd).padding(top = vanshuM3ENavBarContentPadding().calculateTopPadding(), bottom = VanshuM3ENavBarInset + navInset))
             }
+            }
+        }
+        }
+        vanshuM3EPage(navController, "detail") {
+            VanshuM3EScaffold(title = "Detail", onBack = { navController.popBackStack() }) { padding ->
+                Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+                    Text("Swipe from the edge to go back")
+                }
+            }
+        }
         }
         }
                 VanshuM3EFloatingNavBar(
@@ -133,6 +165,8 @@ private fun CatalogApp() {
                         VanshuM3ENavItem("theme", "Theme", VanshuM3EIcons.Palette),
                     ),
                     selectedId = tab,
+                    detailTitle = if (route == "detail") "Detail" else null,
+                    onBack = { navController.popBackStack() },
                     onSelect = { tab = it },
                     onSearch = { tab = "components" },
                 )
